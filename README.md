@@ -65,22 +65,7 @@ cat ~/.cache/huggingface/lw_profiler_out_pid*_auto.json | python3 -m json.tool
 | Unique events | 10,000+ | 4 kernel types |
 | GPU memory peak | N/A | 8,505 MB |
 
-## File Structure
 
-```
-├── lw_profiler_integration.py   # Core profiler (Docker-ready, ~480 lines)
-├── lightweight_profiler.py       # Python API version (offline mode)
-├── lw_auto_startup.py           # .pth auto-loader
-├── lw_profiler.pth              # sys.path injector
-├── results/
-│   └── lw_profiler_out_pid318_auto.json  # Sample output
-├── profiler_out_0.txt           # PyTorch Profiler reference data
-└── README.md
-```
-
-## Supported Models
-
-Any model using GPTQ quantization with Marlin kernel in vLLM. To extend to other quantization methods (AWQ, FP8, BitsAndBytes), add the corresponding `QuantMethod.apply` hook in `_patch_all()`.
 
 ## Limitations
 
@@ -88,6 +73,4 @@ Any model using GPTQ quantization with Marlin kernel in vLLM. To extend to other
 - Hook point (`AutoGPTQLinearMethod.apply`) may break if vLLM refactors its quantization module.
 - Requires vLLM 0.23.0+ multi-process architecture compatibility.
 
-## License
 
-Apache-2.0 (same as vLLM)
